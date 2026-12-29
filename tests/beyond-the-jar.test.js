@@ -36,8 +36,10 @@ assert.match(js, /Ages 12 months and older/); // recipe-specific guidance is pre
 // Exercise the view logic in a small DOM harness, without relying on a browser package.
 const elements = new Map();
 const make = () => ({
-  innerHTML: '', textContent: '', hidden: false, value: '', handlers: {},
+  innerHTML: '', textContent: '', hidden: false, value: '', handlers: {}, style: {}, attrs: {},
   addEventListener(name, cb) { this.handlers[name] = cb; },
+  setAttribute(name, value) { this.attrs[name] = value; },
+  focus() { this.focused = true; },
   showModal() { this.open = true; },
   close() { this.open = false; }
 });
@@ -45,24 +47,48 @@ function get(id) {
   if (!elements.has(id)) elements.set(id, make());
   return elements.get(id);
 }
-const window = { BEYOND_THE_JAR: { recipes, categories, types } };
+const window = {
+  BEYOND_THE_JAR: { recipes, categories, types },
+  location: { hash: '' },
+  history: { pushState(_state, _title, hash) { window.location.hash = hash; } },
+  handlers: {},
+  addEventListener(name, cb) { this.handlers[name] = cb; },
+  scrollTo() { this.scrolledToTop = true; }
+};
 const document = { getElementById: get, querySelectorAll: () => [] };
 vm.runInNewContext(js, { window, document, navigator: {} });
 const count = () => get('btj-count').textContent;
 function click(id, dataset = {}) {
-  get(id).handlers.click({ target: { closest: () => ({ dataset }) } });
+  get(id).handlers.click({ preventDefault() {}, target: { closest: () => ({ dataset }) } });
 }
 function search(value) { get('btj-search').handlers.input({ target: { value } }); }
-assert.equal(count(), 'Showing 12 of 30 recipes');
-click('btj-more');
-assert.equal(count(), 'Showing 24 of 30 recipes');
-click('btj-more');
-assert.equal(count(), 'Showing 30 of 30 recipes');
-assert.equal(get('btj-more').hidden, true);
+const screens = ['btj-landing', 'baby-foods', 'recipe-categories', 'recipe-results'];
+function visibleStep(step) {
+  assert.deepEqual(screens.filter(id => !get(id).hidden), [screens[step]]);
+  assert.equal(get('btj-wizard').hidden, step === 0);
+  if (step) {
+    assert.equal(get('btj-step-count').textContent, 'Step ' + step + ' of 3');
+    assert.equal(get('btj-progress').attrs['aria-valuenow'], String(step));
+  }
+}
+visibleStep(0);
+click('btj-start');
+visibleStep(1);
+assert.equal(window.location.hash, '#baby-foods');
+assert.ok(window.scrolledToTop);
 click('btj-foods', { btjType: 'meat' });
-assert.equal(count(), 'Showing 3 of 3 recipes');
+click('btj-next-categories');
+visibleStep(2);
 click('btj-categories', { btjCategory: 'pasta' });
+click('btj-back-foods');
+visibleStep(1);
+click('btj-next-categories');
+visibleStep(2);
+click('btj-show-recipes');
+visibleStep(3);
+assert.equal(window.location.hash, '#recipe-results');
 assert.equal(count(), 'Showing 1 of 1 recipe');
+assert.match(get('btj-selection-summary').textContent, /Meat purées.*Pasta & Sauces/);
 assert.match(get('btj-recipes').innerHTML, /Chicken &amp; Squash Pasta Sauce/);
 click('btj-recipes', { btjRecipe: 'chicken-pasta' });
 assert.equal(get('btj-modal').open, true);
@@ -70,14 +96,41 @@ assert.match(get('btj-modal-content').innerHTML, /Chicken &amp; Squash Pasta Sau
 assert.match(get('btj-modal-content').innerHTML, /Ingredients/);
 click('btj-close');
 assert.equal(get('btj-modal').open, false);
+click('btj-edit');
+visibleStep(1);
+click('btj-next-categories');
+click('btj-show-recipes');
+assert.equal(count(), 'Showing 1 of 1 recipe');
+window.location.hash = '#recipe-categories';
+window.handlers.popstate();
+visibleStep(2);
+window.location.hash = '#recipe-results';
+window.handlers.popstate();
+visibleStep(3);
+assert.equal(count(), 'Showing 1 of 1 recipe');
 click('btj-reset');
 assert.equal(count(), 'Showing 12 of 30 recipes');
+click('btj-more');
+assert.equal(count(), 'Showing 24 of 30 recipes');
+click('btj-more');
+assert.equal(count(), 'Showing 30 of 30 recipes');
+assert.equal(get('btj-more').hidden, true);
 search('sweet potato');
 assert.match(get('btj-recipes').innerHTML, /Sweet Potato/);
 search('not-a-recipe-xyz');
 assert.equal(count(), 'No matching recipes');
 assert.equal(get('btj-empty').hidden, false);
-click('btj-reset');
+click('btj-empty-edit');
+visibleStep(1);
+click('btj-next-categories');
+click('btj-show-recipes');
 assert.equal(get('btj-empty').hidden, true);
 assert.equal(count(), 'Showing 12 of 30 recipes');
-console.log('PASS: 30 recipe records, categories, food types, recipe isolation, homepage link, filtering, pagination, detail view, search, and reset.');
+click('btj-restart-results');
+visibleStep(0);
+click('btj-start');
+click('btj-next-categories');
+click('btj-show-recipes');
+visibleStep(3);
+assert.equal(count(), 'Showing 12 of 30 recipes');
+console.log('PASS: 30 recipes, original finder isolation, guided steps, back/forward, persistent selections, filtering, recipe details, search, pagination and start over.');

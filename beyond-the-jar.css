@@ -14,7 +14,22 @@
 .btj-photo-grid img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 20px; border: 4px solid white; box-shadow: 0 8px 24px #17313B13; }
 .btj-content { padding-top: 30px; padding-bottom: 60px; }
 .btj-section { margin-top: 40px; scroll-margin-top: 110px; }
-.btj-content > .btj-section:first-child { margin-top: 0; }
+.btj-content > .btj-section { margin-top: 0; }
+.btj-wizard-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 24px; }
+.btj-wizard-top .btj-back { margin: 0; }
+.btj-wizard-top .text-button { flex-shrink: 0; }
+.btj-progress { max-width: 780px; margin: 0 auto 36px; }
+.btj-progress-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px; font-size: .86rem; font-weight: 800; color: var(--teal); }
+.btj-progress-track { height: 9px; border-radius: 10px; background: #edf1f2; overflow: hidden; }
+#btj-progress-bar { height: 100%; width: 33.333%; border-radius: inherit; background: linear-gradient(90deg, var(--magenta), #dd4d98); transition: width .2s ease; }
+.btj-step-actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin: 36px 0 0; }
+.btj-results-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.btj-results-actions .button { white-space: nowrap; }
+.btj-selected-summary { color: var(--teal); margin: 0 0 5px; font-weight: 700; }
+.btj-content { min-height: calc(100vh - 100px); }
+.btj-section h2:focus, #btj-title:focus { outline: none; }
+@media(max-width: 560px) { .btj-step-actions { flex-direction: column-reverse; align-items: stretch; } .btj-results-actions { width: 100%; } .btj-results-actions .button { flex: 1; width: auto; padding-inline: 12px; } .btj-progress { margin-bottom: 25px; } .btj-wizard-top { margin-bottom: 20px; } }
+@media(prefers-reduced-motion: reduce) { #btj-progress-bar { transition: none; } }
 .btj-section h2 { color: var(--teal); font-size: clamp(1.65rem, 3.5vw, 2.3rem); line-height: 1.2; margin: 0 0 8px; }
 .btj-sub, #btj-count { margin: 0 0 18px; color: var(--muted); }
 .btj-food-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; }

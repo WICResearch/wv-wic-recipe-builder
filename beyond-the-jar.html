@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="beyond-the-jar.css">
+  <link rel="stylesheet" href="beyond-the-jar.css?v=20261229-steps">
 </head>
 <body class="btj">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -26,14 +26,15 @@
     </div>
   </header>
   <main id="main">
-    <section class="btj-intro" aria-labelledby="btj-title">
+    <section id="btj-landing" class="btj-intro" aria-labelledby="btj-title">
       <div class="btj-wrap btj-intro-inner">
         <div>
           <a class="btj-back" href="index.html">← Back to Recipe Finder</a>
-          <h1 id="btj-title">Beyond the <em>Jar</em></h1>
+          <h1 id="btj-title" tabindex="-1">Beyond the <em>Jar</em></h1>
           <p class="btj-lead">Little jars. Big possibilities.</p>
           <p>Turn unused baby food into simple recipes your family can enjoy, from creamy pasta sauces to smoothies, breakfasts and more. For ages 12 months and older.</p>
-          <a class="button primary btj-start" href="#baby-foods">Explore recipes <span aria-hidden="true">↓</span></a>
+          <a class="button primary btj-start" id="btj-start" href="#baby-foods">Explore recipes <span aria-hidden="true">→</span></a>
+          <noscript><p>Please enable JavaScript to browse recipes.</p></noscript>
         </div>
         <div class="btj-photo-grid" aria-hidden="true">
           <img src="assets/recipes/veggie-pasta-cheese.jpg" alt="">
@@ -43,21 +44,37 @@
         </div>
       </div>
     </section>
-    <div class="btj-wrap btj-content">
-      <section id="baby-foods" class="btj-section" aria-labelledby="foods-title">
-        <h2 id="foods-title">What baby foods do you have?</h2>
+    <div id="btj-wizard" class="btj-wrap btj-content" hidden>
+      <div class="btj-wizard-top">
+        <a class="btj-back" href="index.html">← Back to Recipe Finder</a>
+        <button class="text-button" type="button" id="btj-restart">Start over</button>
+      </div>
+      <div class="btj-progress" aria-label="Recipe selection progress">
+        <div class="btj-progress-meta"><span id="btj-step-count">Step 1 of 3</span><span id="btj-step-name">Your baby foods</span></div>
+        <div class="btj-progress-track" role="progressbar" id="btj-progress" aria-label="Recipe selection progress" aria-valuemin="0" aria-valuemax="3" aria-valuenow="1"><div id="btj-progress-bar"></div></div>
+      </div>
+      <section id="baby-foods" class="btj-section" aria-labelledby="foods-title" hidden>
+        <h2 id="foods-title" tabindex="-1">What baby foods do you have?</h2>
         <p class="btj-sub">Select any types you have, or leave them unselected to explore all recipes.</p>
         <div id="btj-foods" class="btj-food-grid" role="group" aria-label="Baby food types"></div>
+        <div class="btj-step-actions">
+          <button class="button ghost" type="button" id="btj-back-start">← Back</button>
+          <button class="button primary" type="button" id="btj-next-categories">Next: Recipe categories →</button>
+        </div>
       </section>
-      <section class="btj-section" aria-labelledby="categories-title">
-        <h2 id="categories-title">What would you like to make?</h2>
-        <p class="btj-sub">Choose a category to filter the recipe collection.</p>
+      <section id="recipe-categories" class="btj-section" aria-labelledby="categories-title" hidden>
+        <h2 id="categories-title" tabindex="-1">What would you like to make?</h2>
+        <p class="btj-sub">Choose a category, or leave them unselected to explore all recipes that match your baby foods.</p>
         <div id="btj-categories" class="btj-category-grid" role="group" aria-label="Recipe categories"></div>
+        <div class="btj-step-actions">
+          <button class="button ghost" type="button" id="btj-back-foods">← Back</button>
+          <button class="button primary" type="button" id="btj-show-recipes">Show my recipes →</button>
+        </div>
       </section>
-      <section class="btj-section btj-results" aria-labelledby="recipes-title">
+      <section id="recipe-results" class="btj-section btj-results" aria-labelledby="recipes-title" hidden>
         <div class="btj-results-heading">
-          <div><h2 id="recipes-title">Your recipe ideas</h2><p id="btj-count" role="status" aria-live="polite"></p></div>
-          <button class="button ghost" type="button" id="btj-reset">Clear filters</button>
+          <div><h2 id="recipes-title" tabindex="-1">Your recipe ideas</h2><p class="btj-selected-summary" id="btj-selection-summary"></p><p id="btj-count" role="status" aria-live="polite"></p></div>
+          <div class="btj-results-actions"><button class="button secondary" type="button" id="btj-edit">Edit my choices</button><button class="button ghost" type="button" id="btj-reset">Clear filters</button></div>
         </div>
         <div class="btj-search">
           <label for="btj-search">Search recipes or ingredients</label>
@@ -66,9 +83,13 @@
         <div id="btj-recipes" class="recipe-grid"></div>
         <div class="empty-state" id="btj-empty" hidden>
           <h3>No recipes match just yet.</h3><p>Try another category, food type, or search term.</p>
+          <button class="button primary" type="button" id="btj-empty-edit">Edit my choices</button>
         </div>
         <div class="btj-more"><button class="button secondary" type="button" id="btj-more" hidden>Show more recipes</button></div>
-        <noscript><p>Please enable JavaScript to browse recipes.</p></noscript>
+        <div class="btj-step-actions">
+          <button class="button ghost" type="button" id="btj-back-categories">← Back</button>
+          <button class="button ghost" type="button" id="btj-restart-results">Start over</button>
+        </div>
       </section>
     </div>
   </main>
@@ -84,6 +105,6 @@
     <p class="footer-note">This tool does not determine WIC eligibility or benefits. Check your eWIC balance and current WV WIC guidance when shopping. <a href="https://www.fda.gov/food/people-risk-foodborne-illness/once-baby-arrives-food-safety-moms-be" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Food safety guidance</a> · <a href="https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Choking prevention</a>.</p>
   </footer>
   <script src="data/beyond-the-jar.js"></script>
-  <script src="beyond-the-jar.js"></script>
+  <script src="beyond-the-jar.js?v=20261229-steps"></script>
 </body>
 </html>

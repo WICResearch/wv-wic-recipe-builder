@@ -10,6 +10,44 @@
   let query = '';
   let limit = 12;
   let lastTrigger = null;
+  const screens = [
+    { id: 'btj-landing', hash: '#start', heading: 'btj-title', name: '' },
+    { id: 'baby-foods', hash: '#baby-foods', heading: 'foods-title', name: 'Your baby foods' },
+    { id: 'recipe-categories', hash: '#recipe-categories', heading: 'categories-title', name: 'Recipe categories' },
+    { id: 'recipe-results', hash: '#recipe-results', heading: 'recipes-title', name: 'Your recipes' }
+  ];
+  function stepFromHash() {
+    const step = screens.findIndex(screen => screen.hash === window.location?.hash);
+    return step < 0 ? 0 : step;
+  }
+  function showStep(step, options = {}) {
+    const { push = true, focus = true } = options;
+    if (!Number.isInteger(step) || !screens[step]) return;
+    screens.forEach((screen, index) => { byId(screen.id).hidden = index !== step; });
+    byId('btj-wizard').hidden = step === 0;
+    if (step > 0) {
+      byId('btj-step-count').textContent = 'Step ' + step + ' of 3';
+      byId('btj-step-name').textContent = screens[step].name;
+      byId('btj-progress').setAttribute('aria-valuenow', String(step));
+      byId('btj-progress-bar').style.width = (step / 3 * 100) + '%';
+    }
+    if (step === 3) render();
+    else refreshControls();
+    if (push && window.location?.hash !== screens[step].hash) window.history?.pushState(null, '', screens[step].hash);
+    if (focus) {
+      byId(screens[step].heading).focus({ preventScroll: true });
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
+  }
+  function clearSelections() {
+    selected.clear(); category = ''; query = ''; limit = 12;
+    byId('btj-search').value = '';
+    refreshControls();
+  }
+  function startOver() {
+    clearSelections();
+    showStep(0);
+  }
   const dialog = byId('btj-modal');
   function filter(items, selectedTypes, categoryId, search) {
     const words = search.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -43,6 +81,7 @@
   function render() {
     const matches = filter(recipes, selected, category, query);
     const visible = matches.slice(0, limit);
+    byId('btj-selection-summary').textContent = [selected.size ? [...selected].map(typeName).join(', ') : 'All baby foods', category ? categoryName(category) : 'All recipe categories'].join(' · ');
     byId('btj-count').textContent = matches.length ? `Showing ${visible.length} of ${matches.length} recipe${matches.length === 1 ? '' : 's'}` : 'No matching recipes';
     byId('btj-empty').hidden = matches.length > 0;
     byId('btj-more').hidden = matches.length <= limit;
@@ -104,20 +143,35 @@
     const id = button.dataset.btjType;
     selected.has(id) ? selected.delete(id) : selected.add(id);
     limit = 12;
-    render();
+    refreshControls();
   });
   byId('btj-categories').addEventListener('click', event => {
     const button = event.target.closest('[data-btj-category]');
     if (!button) return;
     category = category === button.dataset.btjCategory ? '' : button.dataset.btjCategory;
     limit = 12;
-    render();
+    refreshControls();
   });
   byId('btj-search').addEventListener('input', event => { query = event.target.value; limit = 12; render(); });
-  byId('btj-reset').addEventListener('click', () => {
-    selected.clear(); category = ''; query = ''; limit = 12;
+  byId('btj-reset').addEventListener('click', () => { clearSelections(); render(); });
+  byId('btj-start').addEventListener('click', event => { event.preventDefault(); showStep(1); });
+  byId('btj-back-start').addEventListener('click', () => showStep(0));
+  byId('btj-next-categories').addEventListener('click', () => showStep(2));
+  byId('btj-back-foods').addEventListener('click', () => showStep(1));
+  byId('btj-show-recipes').addEventListener('click', () => {
+    query = ''; limit = 12;
     byId('btj-search').value = '';
-    render();
+    showStep(3);
+  });
+  byId('btj-back-categories').addEventListener('click', () => showStep(2));
+  byId('btj-edit').addEventListener('click', () => showStep(1));
+  byId('btj-empty-edit').addEventListener('click', () => showStep(1));
+  byId('btj-restart').addEventListener('click', startOver);
+  byId('btj-restart-results').addEventListener('click', startOver);
+  window.addEventListener('popstate', () => {
+    // Ignore unrelated anchors such as the accessibility skip link.
+    const hash = window.location.hash;
+    if (hash === '' || screens.some(screen => screen.hash === hash)) showStep(stepFromHash(), { push: false });
   });
   byId('btj-more').addEventListener('click', () => { limit += 12; render(); });
   byId('btj-recipes').addEventListener('click', event => {
@@ -130,4 +184,5 @@
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => { if (lastTrigger?.isConnected) lastTrigger.focus(); });
   render();
+  showStep(stepFromHash(), { push: false, focus: stepFromHash() !== 0 });
 })();
