@@ -29,7 +29,9 @@ assert.match(html, /href="index.html"/);
 assert.doesNotMatch(home, /data\/beyond-the-jar.js/); // separate from original finder
 assert.doesNotMatch(html, /src="app.js|src="data\/recipes.js/);
 assert.match(html, /12 months and older/);
-assert.match(html, /food safety/i);
+assert.doesNotMatch(html, /<aside class="btj-safety"/);
+assert.match(html, /food safety/i); // compact footer link
+assert.match(js, /Ages 12 months and older/); // recipe-specific guidance is preserved
 
 // Exercise the view logic in a small DOM harness, without relying on a browser package.
 const elements = new Map();

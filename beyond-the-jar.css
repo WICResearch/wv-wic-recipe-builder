@@ -13,13 +13,8 @@
 .btj-photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; transform: rotate(-2deg); }
 .btj-photo-grid img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 20px; border: 4px solid white; box-shadow: 0 8px 24px #17313B13; }
 .btj-content { padding-top: 30px; padding-bottom: 60px; }
-.btj-safety { border: 1px solid #ded3e7; border-radius: 18px; padding: 18px 23px; background: var(--jar-soft); }
-.btj-safety h2 { font-size: 1.1rem; color: var(--teal); margin: 0 0 4px; }
-.btj-safety p { margin: 6px 0 10px; line-height: 1.5; }
-.btj-safety summary { color: var(--teal); font-weight: 800; cursor: pointer; }
-.btj-safety li { margin: 8px 0; }
-.btj-safety a { color: var(--teal); }
 .btj-section { margin-top: 40px; scroll-margin-top: 110px; }
+.btj-content > .btj-section:first-child { margin-top: 0; }
 .btj-section h2 { color: var(--teal); font-size: clamp(1.65rem, 3.5vw, 2.3rem); line-height: 1.2; margin: 0 0 8px; }
 .btj-sub, #btj-count { margin: 0 0 18px; color: var(--muted); }
 .btj-food-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; }
@@ -65,7 +60,6 @@
   .btj-option-copy strong { font-size: .98rem; }
   .btj-results-heading { align-items: flex-start; flex-direction: column; margin-bottom: 16px; }
   .btj .recipe-grid { grid-template-columns: 1fr; }
-  .btj-safety { padding: 15px; }
 }
 @media print {
   .btj:has(#btj-modal[open]) main { display: none !important; }
