@@ -1,0 +1,74 @@
+/* Scoped to Beyond the Jar. The existing Recipe Finder stylesheet is unchanged. */
+.btj { --jar-purple: #7650A1; --jar-soft: #f6f1fa; }
+.btj [hidden] { display: none !important; }
+.btj-wrap { max-width: 1180px; margin: auto; padding-left: 24px; padding-right: 24px; }
+.btj-intro { background: linear-gradient(120deg, #f7f0fa, #fff9f3 75%); padding: 56px 0; }
+.btj-intro-inner { display: grid; grid-template-columns: 1fr .85fr; gap: clamp(24px, 5vw, 70px); align-items: center; }
+.btj-back { display: inline-block; color: var(--teal); font-weight: 800; margin: 0 0 24px; }
+.btj h1 { margin: 0; font-size: clamp(3rem, 6vw, 5.25rem); line-height: 1.04; color: var(--teal); letter-spacing: -.045em; }
+.btj h1 em { font-style: normal; color: var(--magenta); }
+.btj-lead { font-size: clamp(1.25rem, 2.7vw, 1.65rem); font-weight: 900; color: var(--jar-purple); margin: 14px 0 0; }
+.btj-intro p:not(.btj-lead) { color: var(--muted); max-width: 42rem; font-size: 1.1rem; line-height: 1.65; }
+.btj-start { display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; margin-top: 12px; }
+.btj-photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; transform: rotate(-2deg); }
+.btj-photo-grid img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 20px; border: 4px solid white; box-shadow: 0 8px 24px #17313B13; }
+.btj-content { padding-top: 30px; padding-bottom: 60px; }
+.btj-safety { border: 1px solid #ded3e7; border-radius: 18px; padding: 18px 23px; background: var(--jar-soft); }
+.btj-safety h2 { font-size: 1.1rem; color: var(--teal); margin: 0 0 4px; }
+.btj-safety p { margin: 6px 0 10px; line-height: 1.5; }
+.btj-safety summary { color: var(--teal); font-weight: 800; cursor: pointer; }
+.btj-safety li { margin: 8px 0; }
+.btj-safety a { color: var(--teal); }
+.btj-section { margin-top: 40px; scroll-margin-top: 110px; }
+.btj-section h2 { color: var(--teal); font-size: clamp(1.65rem, 3.5vw, 2.3rem); line-height: 1.2; margin: 0 0 8px; }
+.btj-sub, #btj-count { margin: 0 0 18px; color: var(--muted); }
+.btj-food-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; }
+.btj-food, .btj-category { position: relative; border: 2px solid var(--line); background: white; border-radius: 18px; overflow: hidden; padding: 0; cursor: pointer; text-align: left; font: inherit; color: var(--ink); display: flex; flex-direction: column; transition: box-shadow .2s, border-color .2s; }
+.btj-food:hover,.btj-category:hover { border-color: var(--jar-purple); box-shadow: var(--shadow); }
+.btj-food[aria-pressed=true],.btj-category[aria-pressed=true] { border-color: var(--jar-purple); background: var(--jar-soft); box-shadow: 0 0 0 2px var(--jar-purple); }
+.btj-food[aria-pressed=true]::after,.btj-category[aria-pressed=true]::after { content: "✓"; position: absolute; right: 10px; top: 10px; width: 28px; height: 28px; display: grid; place-items: center; background: var(--jar-purple); color: white; border-radius: 50%; font-weight: 900; }
+.btj-food img,.btj-food-placeholder { width: 100%; height: 105px; object-fit: cover; }
+.btj-food-placeholder { display: grid; place-items: center; color: var(--jar-purple); background: #f2e9f5; font-size: 2.4rem; }
+.btj-option-copy { display: flex; flex-direction: column; gap: 3px; padding: 13px 15px; }
+.btj-option-copy strong { font-size: 1.08rem; color: var(--teal); font-weight: 900; }
+.btj-option-copy span { font-size: .88rem; line-height: 1.35; color: var(--muted); }
+.btj-category-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.btj-category img { width: 100%; height: 126px; object-fit: cover; }
+.btj-results-heading { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+.btj-search { margin: 0 0 20px; max-width: 520px; }
+.btj-search label { display: block; font-weight: 800; margin-bottom: 7px; color: var(--teal); }
+.btj-search input { font: inherit; width: 100%; padding: 12px 14px; border: 1px solid #8aa5a8; border-radius: 10px; background: white; color: var(--ink); }
+.btj .recipe-card { min-width: 0; }
+.btj .recipe-card .recipe-body { padding: 22px; }
+.btj .recipe-card .btj-tag { display: inline-block; margin: 0 0 10px; font-size: .78rem; font-weight: 800; color: var(--jar-purple); }
+.btj .recipe-card .recipe-meta { margin: 6px 0 14px; }
+.btj .btj-used { display: flex; gap: 6px; flex-wrap: wrap; margin: 2px 0 18px; }
+.btj .btj-used span { background: var(--jar-soft); color: #523277; border-radius: 999px; padding: 4px 9px; font-size: .78rem; font-weight: 800; }
+.btj-more { display: flex; justify-content: center; margin-top: 25px; }
+.btj .modal-inner { padding-top: 44px; }
+.btj .btj-modal-note { border-radius: 12px; padding: 14px; background: var(--jar-soft); line-height: 1.5; }
+.btj .btj-modal-note p { margin: 5px 0; }
+.btj button:focus-visible,.btj a:focus-visible,.btj input:focus-visible,.btj summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+@media(max-width: 750px) {
+  .btj-intro { padding: 32px 0; }
+  .btj-intro-inner { grid-template-columns: 1fr; gap: 28px; }
+  .btj-photo-grid { max-width: 520px; transform: none; }
+  .btj-photo-grid img { aspect-ratio: 16/9; }
+  .btj-food-grid,.btj-category-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width: 480px) {
+  .btj-wrap { padding-left: 15px; padding-right: 15px; }
+  .btj-food-grid,.btj-category-grid { gap: 10px; }
+  .btj-category img { height: 92px; }
+  .btj-food img,.btj-food-placeholder { height: 85px; }
+  .btj-option-copy { padding: 11px; }
+  .btj-option-copy strong { font-size: .98rem; }
+  .btj-results-heading { align-items: flex-start; flex-direction: column; margin-bottom: 16px; }
+  .btj .recipe-grid { grid-template-columns: 1fr; }
+  .btj-safety { padding: 15px; }
+}
+@media print {
+  .btj:has(#btj-modal[open]) main { display: none !important; }
+  .btj #btj-modal[open] { position: static; max-width: none; width: 100%; max-height: none; overflow: visible; }
+  .btj #btj-modal[open]::backdrop { display: none; }
+}
