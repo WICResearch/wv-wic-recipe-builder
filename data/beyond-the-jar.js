@@ -13,7 +13,7 @@
     { id: 'fruit', name: 'Fruit purées', examples: 'Apple, pear, peach, banana', image: 'assets/fruit.jpg' },
     { id: 'vegetable', name: 'Vegetable purées', examples: 'Carrot, squash, sweet potato, peas', image: 'assets/vegetables.jpg' },
     { id: 'cereal', name: 'Infant cereal', examples: 'Oatmeal, multigrain, barley', image: 'assets/cereal.jpg' },
-    { id: 'meat', name: 'Meat purées', examples: 'Plain chicken, turkey, beef' }
+    { id: 'meat', name: 'Meat purées', examples: 'Plain chicken, turkey, beef', image: 'assets/meat-puree-jars.jpg' }
   ];
   // id, category, baby food type(s), title, minutes, yield, ingredients, directions, serving tip
   const rows = [

@@ -12,6 +12,8 @@ assert.equal(recipes.length, 30);
 assert.equal(new Set(recipes.map(r => r.id)).size, 30);
 assert.equal(categories.length, 6);
 assert.equal(types.length, 4);
+assert.equal(types.find(type => type.id === 'meat').image, 'assets/meat-puree-jars.jpg');
+assert.ok(fs.existsSync(path.join(root, types.find(type => type.id === 'meat').image)));
 for (const category of categories) {
   assert.equal(recipes.filter(r => r.category === category.id).length, 5);
 }
