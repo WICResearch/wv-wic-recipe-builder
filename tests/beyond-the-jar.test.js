@@ -8,17 +8,18 @@ const { recipes, categories, types } = require('../data/beyond-the-jar.js');
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const html = fs.readFileSync(path.join(root, 'beyond-the-jar.html'), 'utf8');
 const js = fs.readFileSync(path.join(root, 'beyond-the-jar.js'), 'utf8');
-assert.equal(recipes.length, 60);
-assert.equal(new Set(recipes.map(r => r.id)).size, 60);
+assert.equal(recipes.length, 68);
+assert.equal(new Set(recipes.map(r => r.id)).size, 68);
 assert.equal(categories.length, 6);
 assert.equal(types.length, 4);
 assert.equal(types.find(type => type.id === 'meat').image, 'assets/meat-baby-food-photo.webp');
 assert.ok(fs.existsSync(path.join(root, types.find(type => type.id === 'meat').image)));
 for (const category of categories) {
-  assert.equal(recipes.filter(r => r.category === category.id).length, 10);
+  assert.equal(recipes.filter(r => r.category === category.id).length, category.id === 'dips' ? 18 : 10);
 }
 for (const type of types) {
   assert.ok(recipes.some(r => r.types.includes(type.id)));
+  assert.ok(recipes.some(r => r.category === 'dips' && r.types.includes(type.id) && /\bDip\b/.test(r.title)), `Expected a dip for ${type.name}`);
 }
 for (const recipe of recipes) {
   assert.ok(categories.some(c => c.id === recipe.category));
@@ -113,15 +114,17 @@ window.handlers.popstate();
 visibleStep(3);
 assert.equal(count(), 'Showing 3 of 3 recipes');
 click('btj-reset');
-assert.equal(count(), 'Showing 12 of 60 recipes');
+assert.equal(count(), 'Showing 12 of 68 recipes');
 click('btj-more');
-assert.equal(count(), 'Showing 24 of 60 recipes');
+assert.equal(count(), 'Showing 24 of 68 recipes');
 click('btj-more');
-assert.equal(count(), 'Showing 36 of 60 recipes');
+assert.equal(count(), 'Showing 36 of 68 recipes');
 click('btj-more');
-assert.equal(count(), 'Showing 48 of 60 recipes');
+assert.equal(count(), 'Showing 48 of 68 recipes');
 click('btj-more');
-assert.equal(count(), 'Showing 60 of 60 recipes');
+assert.equal(count(), 'Showing 60 of 68 recipes');
+click('btj-more');
+assert.equal(count(), 'Showing 68 of 68 recipes');
 assert.equal(get('btj-more').hidden, true);
 for (const recipe of recipes) {
   click('btj-recipes', { btjRecipe: recipe.id });
@@ -129,6 +132,17 @@ for (const recipe of recipes) {
   assert.match(get('btj-modal-content').innerHTML, /Ingredients/);
   click('btj-close');
 }
+// Verify actual dips appear after choosing any baby food type.
+for (const type of types) {
+  click('btj-restart-results');
+  click('btj-start');
+  click('btj-foods', { btjType: type.id });
+  click('btj-next-categories');
+  click('btj-categories', { btjCategory: 'dips' });
+  click('btj-show-recipes');
+  assert.match(get('btj-recipes').innerHTML, /Dip/);
+}
+click('btj-reset');
 search('sweet potato');
 assert.match(get('btj-recipes').innerHTML, /Sweet Potato/);
 search('not-a-recipe-xyz');
@@ -139,12 +153,12 @@ visibleStep(1);
 click('btj-next-categories');
 click('btj-show-recipes');
 assert.equal(get('btj-empty').hidden, true);
-assert.equal(count(), 'Showing 12 of 60 recipes');
+assert.equal(count(), 'Showing 12 of 68 recipes');
 click('btj-restart-results');
 visibleStep(0);
 click('btj-start');
 click('btj-next-categories');
 click('btj-show-recipes');
 visibleStep(3);
-assert.equal(count(), 'Showing 12 of 60 recipes');
-console.log('PASS: 60 recipes, original finder isolation, guided steps, back/forward, persistent selections, filtering, recipe details, search, pagination and start over.');
+assert.equal(count(), 'Showing 12 of 68 recipes');
+console.log('PASS: 68 recipes, original finder isolation, guided steps, back/forward, persistent selections, filtering, recipe details, search, pagination and start over.');
