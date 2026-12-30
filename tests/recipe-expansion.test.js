@@ -8,8 +8,8 @@ const context={window:{}};
 for(const p of ['data/foods.js','data/recipes.js']) vm.runInNewContext(fs.readFileSync(path.join(root,p),'utf8'),context);
 const {WIC_RECIPES:recipes,WIC_OPTIONS:options,WIC_FOODS:foods}=context.window;
 const additions=recipes.filter(r=>r.id.startsWith('new-'));
-assert.equal(recipes.length,130);
-assert.equal(additions.length,27);
+assert.equal(recipes.length,132);
+assert.equal(additions.length,29);
 assert.equal(new Set(recipes.map(r=>r.id)).size,recipes.length);
 assert.equal(new Set(recipes.map(r=>r.title)).size,recipes.length);
 for(const r of additions){
@@ -46,4 +46,4 @@ state.avoid.clear();
 state.time='10 minutes or less';
 assert.ok(!allowed(additions.find(r=>r.id==='new-pb-banana-frozen-yogurt')));
 assert.ok(allowed(additions.find(r=>r.id==='new-citrus-fruit-salad')));
-console.log('PASS: 130 recipes, 27 new recipes, ingredient matching, dietary/equipment tags, time filters and new photos');
+console.log('PASS: 132 recipes, 29 new recipes, ingredient matching, dietary/equipment tags, time filters and new photos');
